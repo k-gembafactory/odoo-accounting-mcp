@@ -1,0 +1,52 @@
+// Reconciliation configuration for the Odoo MCP server: copy to reconciliation.json (gitignored),
+// fill in your company's values, and point ODOO_MCP_RECONCILIATION_CONFIG at it (a file path, or
+// the JSON itself). Every key is optional: without the file the server runs with no bank
+// profile, no merchant aliases and the account families below.
+//
+// Not here, because Odoo already has them:
+// - each bank journal's IBAN: set the journal's bank account in Odoo (a RIB matches the end of it);
+// - FX gain and loss accounts and the internal transfer account: Accounting settings of the company;
+// - local or foreign bank: from the journal's currency.
+{
+  // How your bank writes statements: "none" (default), or the name of a profile you added to
+  // BankProfile.BuiltIn in the code.
+  "bankProfile": "none",
+
+  // Codes of the journals that are prepaid cards.
+  "cardJournals": ["CARD"],
+
+  // Account code patterns, tried in order ("=like": % is a wildcard). [] means not configured:
+  // proposals then say so instead of guessing.
+  "accounts": {
+    "bankFee": ["627%"],
+    "feeVat": ["4366%"],
+    "interest": ["651%"],
+    "cash": ["541%"],
+    "taxPayment": [],
+    "customerWithholding": [],
+    "supplierWithholding": [],
+    "writeOff": []
+  },
+
+  // Card merchants as the bank prints them (regular expression, case ignored) and the Odoo
+  // partner name they are (matched by prefix).
+  "merchants": [
+    { "pattern": "^EXAMPLE CLOUD\\b", "partner": "Example Cloud Ltd" }
+  ],
+
+  // VAT included in bank commissions; defaults to the bank profile's.
+  "vatRate": null,
+
+  // Defaults shown.
+  "tolerances": {
+    "paymentWindowDays": 10,
+    "paymentMaxDays": 180,
+    "cardWindowDays": 7,
+    "transferWindowDays": 3,
+    "fxTransferWindowDays": 1,
+    "fxRateTolerance": 0.03,
+    "writeOffMax": 1.0,
+    "withholdingMin": 0.005,
+    "withholdingMax": 0.03
+  }
+}

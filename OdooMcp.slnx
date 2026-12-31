@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/OdooMcp/OdooMcp.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/OdooMcp.Tests/OdooMcp.Tests.csproj" />
+  </Folder>
+</Solution>

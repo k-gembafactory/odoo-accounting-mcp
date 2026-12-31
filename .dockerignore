@@ -1,0 +1,14 @@
+**/bin/
+**/obj/
+**/TestResults/
+**/coverage*.xml
+.vs/
+*.user
+
+# Company reconciliation configuration and real-data tests: never baked into an image
+reconciliation.json
+tests/OdooMcp.Tests/Local/
+
+# Secrets
+.env
+*.env

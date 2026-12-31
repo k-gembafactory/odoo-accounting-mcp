@@ -1,0 +1,17 @@
+# Build output
+bin/
+obj/
+TestResults/
+coverage*.xml
+*.user
+.vs/
+.idea/
+
+# Secrets and local configuration
+.env
+*.env
+!.env.example
+
+# A company's reconciliation configuration and real-data tests stay out of the repository
+reconciliation.json
+tests/OdooMcp.Tests/Local/
